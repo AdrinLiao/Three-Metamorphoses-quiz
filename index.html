@@ -7,233 +7,88 @@
 <meta name="description" content="根據尼采哲學「精神三變」設計的心理測驗，找到你現在在哪個階段。">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #ffffff;
-    --bg2: #f5f5f3;
-    --bg3: #eeede9;
-    --text1: #1a1a18;
-    --text2: #5a5a56;
-    --text3: #9a9a94;
-    --border1: rgba(0,0,0,0.12);
-    --border2: rgba(0,0,0,0.22);
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --purple: #534AB7;
-    --purple-light: #EEEDFE;
-    --purple-dark: #3C3489;
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #eeede9;
+    --text1: #1a1a18; --text2: #5a5a56; --text3: #9a9a94;
+    --border1: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
+    --radius-md: 8px; --radius-lg: 12px;
+    --purple: #534AB7; --purple-light: #EEEDFE; --purple-dark: #3C3489;
   }
-
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1c1c1a;
-      --bg2: #252523;
-      --bg3: #2e2e2b;
-      --text1: #f0efe8;
-      --text2: #a8a89e;
-      --text3: #6a6a62;
-      --border1: rgba(255,255,255,0.1);
-      --border2: rgba(255,255,255,0.2);
+      --bg: #1c1c1a; --bg2: #252523; --bg3: #2e2e2b;
+      --text1: #f0efe8; --text2: #a8a89e; --text3: #6a6a62;
+      --border1: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
       --purple-light: #2a2660;
     }
   }
-
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Helvetica Neue", sans-serif;
-    background: var(--bg3);
-    color: var(--text1);
-    min-height: 100vh;
-    padding: 2rem 1rem;
-    line-height: 1.6;
+    background: var(--bg3); color: var(--text1);
+    min-height: 100vh; padding: 2rem 1rem; line-height: 1.6;
   }
-
-  .page {
-    max-width: 660px;
-    margin: 0 auto;
-  }
-
-  .site-header {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .site-header h1 {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--text1);
-    margin-bottom: 0.3rem;
-  }
-
-  .site-header p {
-    font-size: 14px;
-    color: var(--text2);
-  }
-
-  .box {
-    background: var(--bg);
-    border-radius: var(--radius-lg);
-    border: 0.5px solid var(--border1);
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-  }
+  .page { max-width: 660px; margin: 0 auto; }
+  .site-header { text-align: center; margin-bottom: 2rem; }
+  .site-header h1 { font-size: 22px; font-weight: 600; color: var(--text1); margin-bottom: 0.3rem; }
+  .site-header p { font-size: 14px; color: var(--text2); }
+  .box { background: var(--bg); border-radius: var(--radius-lg); border: 0.5px solid var(--border1); padding: 1.5rem; margin-bottom: 1rem; }
 
   /* Intro */
-  .intro-section { margin-bottom: 1.5rem; }
-  .intro-section .box { padding: 1.5rem 1.75rem; }
-  .stage-list { list-style: none; margin: 0.75rem 0; }
-  .stage-list li {
-    padding: 0.5rem 0;
-    font-size: 15px;
-    color: var(--text1);
-    border-bottom: 0.5px solid var(--border1);
-  }
+  .stage-list { list-style: none; margin: 0.85rem 0; }
+  .stage-list li { padding: 0.6rem 0; font-size: 15px; color: var(--text1); border-bottom: 0.5px solid var(--border1); line-height: 1.5; }
   .stage-list li:last-child { border-bottom: none; }
   .stage-list li strong { font-weight: 600; }
-  .intro-note {
-    font-size: 13px;
-    color: var(--text2);
-    margin-top: 0.75rem;
-    line-height: 1.6;
-  }
-
-  .start-btn {
-    display: block;
-    width: 100%;
-    padding: 0.85rem;
-    background: var(--purple);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius-md);
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.15s;
-    margin-top: 0.5rem;
-  }
+  .intro-note { font-size: 13px; color: var(--text2); margin-top: 0.85rem; line-height: 1.7; padding: 0.75rem; background: var(--bg2); border-radius: var(--radius-md); }
+  .start-btn { display: block; width: 100%; padding: 0.85rem; background: var(--purple); color: #fff; border: none; border-radius: var(--radius-md); font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.15s; margin-top: 0.5rem; font-family: inherit; }
   .start-btn:hover { background: var(--purple-dark); }
 
   /* Progress */
   .progress-wrap { margin-bottom: 1.25rem; }
-  .progress-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--text3);
-    margin-bottom: 6px;
-  }
-  .progress-bar {
-    height: 4px;
-    background: var(--bg2);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--purple);
-    border-radius: 2px;
-    transition: width 0.4s ease;
-  }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+  .progress-bar { height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--purple); border-radius: 2px; transition: width 0.4s ease; }
 
   /* Question */
   .q-num { font-size: 12px; color: var(--text3); margin-bottom: 0.4rem; }
   .q-text { font-size: 18px; font-weight: 600; color: var(--text1); line-height: 1.5; margin-bottom: 0.75rem; }
-  .q-hint {
-    font-size: 13px;
-    color: var(--text2);
-    line-height: 1.6;
-    padding: 0.6rem 0.85rem;
-    background: var(--bg2);
-    border-radius: var(--radius-md);
-    border-left: 2px solid var(--purple);
-    margin-bottom: 1rem;
-  }
+  .q-hint { font-size: 13px; color: var(--text2); line-height: 1.6; padding: 0.6rem 0.85rem; background: var(--bg2); border-radius: var(--radius-md); border-left: 2px solid var(--purple); margin-bottom: 1rem; }
   .opts { display: flex; flex-direction: column; gap: 8px; }
-  .opt {
-    text-align: left;
-    padding: 0.8rem 1rem;
-    background: var(--bg2);
-    border: 0.5px solid var(--border1);
-    border-radius: var(--radius-md);
-    font-size: 15px;
-    color: var(--text1);
-    cursor: pointer;
-    transition: background 0.12s, border-color 0.12s;
-    line-height: 1.45;
-    font-family: inherit;
-  }
+  .opt { text-align: left; padding: 0.8rem 1rem; background: var(--bg2); border: 0.5px solid var(--border1); border-radius: var(--radius-md); font-size: 15px; color: var(--text1); cursor: pointer; transition: background 0.12s, border-color 0.12s; line-height: 1.45; font-family: inherit; }
   .opt:hover { background: var(--bg3); border-color: var(--border2); }
-  .opt.chosen {
-    background: var(--purple) !important;
-    border-color: var(--purple) !important;
-    color: #fff !important;
-    font-weight: 500;
-  }
+  .opt.chosen { background: var(--purple) !important; border-color: var(--purple) !important; color: #fff !important; font-weight: 500; }
 
   /* Nav */
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0.75rem;
-  }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
   .nav-left { min-width: 110px; }
-  .nav-btn {
-    padding: 0.6rem 1.4rem;
-    border-radius: var(--radius-md);
-    border: 0.5px solid var(--border2);
-    background: transparent;
-    color: var(--text1);
-    font-size: 15px;
-    cursor: pointer;
-    transition: background 0.12s;
-    font-family: inherit;
-  }
+  .nav-btn { padding: 0.6rem 1.4rem; border-radius: var(--radius-md); border: 0.5px solid var(--border2); background: transparent; color: var(--text1); font-size: 15px; cursor: pointer; transition: background 0.12s; font-family: inherit; }
   .nav-btn:hover { background: var(--bg2); }
-  .nav-btn.primary {
-    background: var(--purple);
-    color: #fff;
-    border-color: var(--purple);
-  }
+  .nav-btn.primary { background: var(--purple); color: #fff; border-color: var(--purple); }
   .nav-btn.primary:hover { background: var(--purple-dark); }
-  .nav-btn.primary:disabled {
-    background: var(--bg2) !important;
-    color: var(--text3) !important;
-    border-color: var(--border1) !important;
-    cursor: not-allowed;
-  }
+  .nav-btn.primary:disabled { background: var(--bg2) !important; color: var(--text3) !important; border-color: var(--border1) !important; cursor: not-allowed; }
 
   /* Result */
   .result { text-align: center; padding: 0.5rem 0; }
   .r-icon { font-size: 60px; margin-bottom: 0.75rem; }
-  .r-badge {
-    display: inline-block;
-    font-size: 12px;
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin-bottom: 0.75rem;
-    font-weight: 500;
-  }
+  .r-badge { display: inline-block; font-size: 12px; padding: 4px 14px; border-radius: 20px; margin-bottom: 0.75rem; font-weight: 500; }
   .r-name { font-size: 26px; font-weight: 600; color: var(--text1); margin-bottom: 0.4rem; }
   .r-sub { font-size: 15px; color: var(--text2); margin-bottom: 1.5rem; }
-  .r-desc {
-    background: var(--bg2);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem 1.5rem;
-    text-align: left;
-    font-size: 15px;
-    color: var(--text1);
-    line-height: 1.75;
-    margin-bottom: 1.5rem;
-  }
+  .r-desc { background: var(--bg2); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; text-align: left; font-size: 15px; color: var(--text1); line-height: 1.75; margin-bottom: 1.25rem; }
 
-  .score-section { margin-bottom: 1.5rem; }
-  .score-label-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    color: var(--text2);
-    margin-bottom: 0.35rem;
-  }
+  .advice-box { background: var(--bg); border: 0.5px solid var(--border1); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; text-align: left; margin-bottom: 1.25rem; }
+  .advice-title { font-size: 13px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  .advice-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .advice-list li { font-size: 15px; color: var(--text1); line-height: 1.6; padding-left: 1.25rem; position: relative; }
+  .advice-list li::before { content: "→"; position: absolute; left: 0; color: var(--purple); font-weight: 600; }
+
+  .stages-box { background: var(--bg2); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; text-align: left; margin-bottom: 1.5rem; }
+  .stages-title { font-size: 13px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  .stage-item { display: flex; gap: 10px; padding: 0.6rem 0; border-bottom: 0.5px solid var(--border1); font-size: 14px; line-height: 1.5; }
+  .stage-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .stage-item .stage-emoji { flex-shrink: 0; font-size: 18px; width: 24px; }
+  .stage-item .stage-text { color: var(--text2); }
+  .stage-item .stage-text strong { color: var(--text1); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  .bars { margin: 0.5rem 0 1.25rem; }
   .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .bar-lbl { font-size: 13px; color: var(--text2); width: 50px; text-align: right; flex-shrink: 0; }
   .bar-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
@@ -243,27 +98,10 @@
   .fill-k { background: #1D9E75; }
   .bar-pct { font-size: 13px; color: var(--text2); width: 36px; flex-shrink: 0; }
 
-  .restart-btn {
-    padding: 0.7rem 2.5rem;
-    border-radius: var(--radius-md);
-    background: var(--purple);
-    color: #fff;
-    border: none;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.15s;
-  }
+  .restart-btn { padding: 0.7rem 2.5rem; border-radius: var(--radius-md); background: var(--purple); color: #fff; border: none; font-size: 15px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
   .restart-btn:hover { background: var(--purple-dark); }
 
-  .footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--text3);
-    margin-top: 2rem;
-    padding-bottom: 1rem;
-  }
+  .footer { text-align: center; font-size: 12px; color: var(--text3); margin-top: 2rem; padding-bottom: 1rem; }
   .footer a { color: var(--text3); }
 </style>
 </head>
@@ -309,12 +147,16 @@ var Qs = [
     { l: "我在過渡期，今天的我不想重複，但我希望一年後可以", s: [0,2,1] },
     { l: "我願意，這一天有我真正在乎的事", s: [0,0,3] }
   ]},
-  { t: "你怎麼看待「應該做的事」（買房、婚姻、穩定工作）？", os: [
-    { l: "這些都是合理的期待，我努力達到就對了", s: [3,0,0] },
-    { l: "我有時候會懷疑這些是不是真的「我的」，但又不確定", s: [1,2,0] },
-    { l: "我最近開始認真質疑這些，想區分哪些是我要的、哪些不是", s: [0,3,0] },
-    { l: "我已經在做自己選擇的事，不管符不符合那些期待", s: [0,0,3] }
-  ]},
+  {
+    t: "買房、結婚、找穩定工作——你怎麼看這些人生「標配」？",
+    hint: "這題想問的是：這些事對你來說是「自己真心想要的」，還是「做了才不會被說閒話」？",
+    os: [
+      { l: "這些是我努力的目標，達到了才算站穩腳步", s: [3,0,0] },
+      { l: "我也在追求，但有時候會懷疑——這真的是我想要的嗎，還是只是不想被說落後？", s: [1,2,0] },
+      { l: "我最近開始認真區分：哪些是我真正想要的，哪些只是為了符合期待", s: [0,3,0] },
+      { l: "我做這些事是因為我自己選擇的，不是因為「應該」，跟別人怎麼看無關", s: [0,0,3] }
+    ]
+  },
   { t: "你使用 AI 工具（如 ChatGPT）的方式，比較接近哪一種？", os: [
     { l: "讓它替我決定、替我想、替我做大部分事", s: [2,0,0] },
     { l: "我用它，但有時候會懷疑這樣是不是讓自己退化了", s: [1,2,0] },
@@ -344,8 +186,8 @@ var Qs = [
     { l: "我把某些痛苦轉化成創造的能量，它讓我更清楚自己要什麼", s: [0,0,3] }
   ]},
   {
-    t: "你的生活讓你覺得「滿足」，但你說不清楚這樣的生活有什麼意義——你有這種感覺嗎？",
-    hint: "哲學家尼采把這種狀態叫做「末人」：不痛苦、不追求、只求舒適，把「不難受」當成幸福的全部。",
+    t: "你的生活讓你覺得「還可以」，但你說不清楚這樣的生活有什麼意義——你有這種感覺嗎？",
+    hint: "哲學家尼采把這種狀態叫做「末人」：不痛苦、不追求、只求舒適，把「不難受」當成幸福的全部。就像一個人在問「你還好嗎」時，只能回答「還可以啦」然後眨眨眼。",
     os: [
       { l: "很有共鳴，我的生活「還可以」，但說不清楚自己在為什麼而活", s: [3,0,0] },
       { l: "我知道自己有點這樣，但還沒下定決心去改變什麼", s: [1,2,0] },
@@ -361,12 +203,12 @@ var Qs = [
   ]},
   {
     t: "你有沒有一個領域，是你願意花時間慢慢鑽研、不求即時回報的？",
-    hint: "這裡說的「深度」是指：願意花時間真正理解一件事，而不只是快速獲取資訊或娛樂。",
+    hint: "不管是某個專業、一門手藝、一個課題——就是那種你今天學的東西，三年後回頭看才知道有多值得的事。",
     os: [
-      { l: "不太有，我比較喜歡輕鬆快速的內容，鑽研一件事對我來說太耗力了", s: [2,0,0] },
-      { l: "我想鑽研，但生活太忙，一直找不到時間和精力", s: [2,1,0] },
-      { l: "我最近在刻意減少走馬看花的習慣，想找到一個值得深入的方向", s: [0,2,1] },
-      { l: "有，我在某個領域持續累積，今天學的會讓明天更深", s: [0,0,3] }
+      { l: "不太有，我比較喜歡輕鬆快速的內容，花大量時間鑽研一件事對我來說太耗力了", s: [2,0,0] },
+      { l: "我想要這樣，但生活太忙，一直找不到時間和精力", s: [2,1,0] },
+      { l: "我最近在刻意減少走馬看花的習慣，想找到一個值得長期投入的方向", s: [0,2,1] },
+      { l: "有，我在某個領域持續累積，今天做的會讓明天走得更深", s: [0,0,3] }
     ]
   },
   { t: "關於「把東西留給後代」或「比自己的生命更大的事業」，你的感覺是？", os: [
@@ -390,15 +232,51 @@ var Qs = [
 ];
 
 var Rs = [
-  { e:"🐪", n:"深層駱駝", sb:"駱駝階段・深度承載", bg:"#FAC775", tc:"#633806", d:"你背負著大量他人賦予的期待與責任，而且認為這就是人生應有的樣子。你可能感到疲憊，但還沒開始質疑這些重量是否真的屬於你。這不是缺點——駱駝的忍耐力是一種真實的美德。只是，你還沒進入荒漠。" },
-  { e:"🐪", n:"動搖的駱駝", sb:"駱駝/獅子交界", bg:"#FAC775", tc:"#633806", d:"你仍然背負著很多「應該」，但已經開始有細微的懷疑——這些重量真的是我的嗎？你還沒有大聲說「不」，但內心已經開始聽到那個聲音了。這種不安，是轉變的前兆。" },
-  { e:"🦁", n:"覺醒的獅子", sb:"獅子階段・初期否定", bg:"#F09595", tc:"#501313", d:"你開始看清哪些事情是別人要求你做的、而不是你自己想要的，並且準備說不。這個過程很痛——因為你在拆解你賴以為生的秩序。但這是必須的。" },
-  { e:"🦁", n:"掙扎的獅子", sb:"獅子階段・中期", bg:"#F09595", tc:"#501313", d:"你已經進入了那片荒漠。你在拒絕舊的秩序，但還沒找到新的方向。這是最孤獨的階段——周圍的人不理解你在做什麼，你自己也不確定。但這種不確定本身，就是你正在成長的證明。" },
-  { e:"🦁", n:"邊界的獅子", sb:"獅子/孩子交界", bg:"#F09595", tc:"#501313", d:"你已經完成了大部分的否定工作——你知道什麼不是你的了。現在你站在一個轉折點：從「拒絕舊秩序」轉向「創造新的意義」。前方需要的不再是力量，而是玩心和信任。" },
-  { e:"🧒", n:"初生的孩子", sb:"孩子階段・早期創造", bg:"#9FE1CB", tc:"#04342C", d:"你開始了屬於自己的創造。你有一個方向，不再只是反抗，而是真正在建造什麼。這個創造可能還小、還不確定，但它是你自己選的——這是關鍵的差別。你的「神聖的肯定」剛剛開始。" },
-  { e:"🧒", n:"建造的孩子", sb:"孩子階段・中期", bg:"#9FE1CB", tc:"#04342C", d:"你有了自己長期在做的創造性事業，而且持續在累積。你做的事不是因為「應該」，而是因為這件事本身讓你覺得有意義。你在為一個比自己更大的東西建造。" },
-  { e:"🧒", n:"深根的孩子", sb:"孩子階段・深層", bg:"#9FE1CB", tc:"#04342C", d:"你的創造已經有了深度和根。你知道自己是誰，知道自己在做什麼，也知道為什麼。你不依賴外在的認可，也不被「差不多就好」的氛圍所動搖。你的存在本身是一種行動。" },
-  { e:"🧒", n:"超越者", sb:"孩子階段・高度整合", bg:"#9FE1CB", tc:"#04342C", d:"你接近了尼采說的「孩子」的完整狀態——你的創造是一種生命的自然表達，不是努力出來的，而是溢出來的。如果你的今天要無限重複，你願意。你不是在反抗這個時代，你是它的另一種可能性。" }
+  {
+    e:"🐪", n:"深層駱駝", sb:"駱駝階段・深度承載", bg:"#FAC775", tc:"#633806",
+    d:"你背負著大量他人賦予的期待與責任，而且認為這就是人生應有的樣子。你可能感到疲憊，但還沒開始質疑這些重量是否真的屬於你。這不是缺點——駱駝的忍耐力是一種真實的美德。只是，你還沒進入荒漠。",
+    advice: ["試著問自己：我現在背的東西，有哪些是我自己選的，哪些是別人放上來的？", "不需要立刻放下什麼，但可以開始注意那些讓你感到「怪怪的」的時刻。", "讀一些關於「人為什麼而活」的東西——不是心靈雞湯，而是真正讓你不舒服的那種。"]
+  },
+  {
+    e:"🐪", n:"動搖的駱駝", sb:"駱駝/獅子交界", bg:"#FAC775", tc:"#633806",
+    d:"你仍然背負著很多「應該」，但已經開始有細微的懷疑——這些重量真的是我的嗎？你還沒有大聲說「不」，但內心已經開始聽到那個聲音了。這種不安，是轉變的前兆。",
+    advice: ["那個讓你感到「哪裡不對」的聲音，值得被認真對待，不要用娛樂把它蓋掉。", "找一個你信任的人，說出那個你一直沒說出口的懷疑。", "試著記錄：今天有什麼事讓我感到真正活著？有什麼事讓我感到在消耗生命？"]
+  },
+  {
+    e:"🦁", n:"覺醒的獅子", sb:"獅子階段・初期否定", bg:"#F09595", tc:"#501313",
+    d:"你開始看清哪些事情是別人要求你做的、而不是你自己想要的，並且準備說不。這個過程很痛——因為你在拆解你賴以為生的秩序。但這是必須的。",
+    advice: ["你現在做的「說不」是對的，但小心別讓否定變成你的新身分——獅子的任務是清出空間，不是永遠住在那裡。", "開始問下一個問題：如果不是這些，那我真正想要的是什麼？", "允許自己不知道答案，但不要停止問。"]
+  },
+  {
+    e:"🦁", n:"掙扎的獅子", sb:"獅子階段・中期", bg:"#F09595", tc:"#501313",
+    d:"你已經進入了那片荒漠。你在拒絕舊的秩序，但還沒找到新的方向。這是最孤獨的階段——周圍的人不理解你在做什麼，你自己也不確定。但這種不確定本身，就是你正在成長的證明。",
+    advice: ["這個階段最大的危險是急著找到「答案」然後又跑回駱駝狀態。待在不確定裡，是功課。", "找到一件小事，每天做——不管有沒有意義，先讓手動起來。", "找那些比你早走過這個階段的人，聽他們怎麼熬過來的。"]
+  },
+  {
+    e:"🦁", n:"邊界的獅子", sb:"獅子/孩子交界", bg:"#F09595", tc:"#501313",
+    d:"你已經完成了大部分的否定工作——你知道什麼不是你的了。現在你站在一個轉折點：從「拒絕舊秩序」轉向「創造新的意義」。前方需要的不再是力量，而是玩心和信任。",
+    advice: ["試著做一件沒有目的的事——不是為了生產力，不是為了反抗，只是因為好玩。", "你已經清空了很多，現在是時候問：我想在這個空間裡放什麼？", "相信那個你一直想嘗試但覺得「太幼稚」或「太不實際」的事。"]
+  },
+  {
+    e:"🧒", n:"初生的孩子", sb:"孩子階段・早期創造", bg:"#9FE1CB", tc:"#04342C",
+    d:"你開始了屬於自己的創造。你有一個方向，不再只是反抗，而是真正在建造什麼。這個創造可能還小、還不確定，但它是你自己選的——這是關鍵的差別。你的「神聖的肯定」剛剛開始。",
+    advice: ["保護好這個剛萌芽的東西，不要急著給別人評判。", "建立一個固定的節奏——每天或每週，哪怕只有二十分鐘，持續做。", "記錄你的過程，不是為了發表，而是為了有一天回頭看到自己走了多遠。"]
+  },
+  {
+    e:"🧒", n:"建造的孩子", sb:"孩子階段・中期", bg:"#9FE1CB", tc:"#04342C",
+    d:"你有了自己長期在做的創造性事業，而且持續在累積。你做的事不是因為「應該」，而是因為這件事本身讓你覺得有意義。你在為一個比自己更大的東西建造。",
+    advice: ["思考：你正在做的這件事，有沒有人可以傳承？你的知識和方法，能不能讓下一個人少走一些彎路？", "嘗試把你學到的東西教給一個人，教學本身會讓你更清楚自己真正懂了什麼。", "抵抗讓 AI 替你思考的誘惑——用它來加速執行，但判斷和創造留給自己。"]
+  },
+  {
+    e:"🧒", n:"深根的孩子", sb:"孩子階段・深層", bg:"#9FE1CB", tc:"#04342C",
+    d:"你的創造已經有了深度和根。你知道自己是誰，知道自己在做什麼，也知道為什麼。你不依賴外在的認可，也不被「差不多就好」的氛圍所動搖。你的存在本身是一種行動。",
+    advice: ["你現在的任務是讓你做的事產生更大的漣漪——不只是自己做，而是帶動別人也開始做。", "思考你的「時間視野」：你現在在做的事，二十年後會留下什麼？", "照顧好讓你能持續做下去的根基——身體、關係、和那些讓你補充能量的事。"]
+  },
+  {
+    e:"🧒", n:"超越者", sb:"孩子階段・高度整合", bg:"#9FE1CB", tc:"#04342C",
+    d:"你接近了尼采說的「孩子」的完整狀態——你的創造是一種生命的自然表達，不是努力出來的，而是溢出來的。如果你的今天要無限重複，你願意。你不是在反抗這個時代，你是它的另一種可能性。",
+    advice: ["你已經找到了自己的路，現在可以把更多精力放在幫助還在路上的人。", "記錄並傳承你的思考方式，不只是你做了什麼，而是你怎麼思考、怎麼選擇的。", "繼續問那些困難的問題——你現在有足夠的根基承受答案。"]
+  }
 ];
 
 var cur = 0;
@@ -406,14 +284,15 @@ var ans = new Array(Qs.length).fill(null);
 
 function showIntro() {
   document.getElementById('root').innerHTML =
-    '<div class="box intro-section">' +
-      '<p style="font-size:15px;color:var(--text1);margin-bottom:0.75rem;">尼采哲學裡有一個「精神三變」的概念：人的精神會經歷三個階段。</p>' +
+    '<div class="box">' +
+      '<p style="font-size:15px;color:var(--text1);line-height:1.7;margin-bottom:1rem;">我們活在一個物質條件前所未有的時代，但很多人卻有一種說不清楚的空虛感——生活「還可以」，卻不知道自己在為什麼而活。哲學家尼采把這種狀態叫做「末人」：不痛苦、不追求、把「不難受」當成幸福的全部，就像被問到「你還好嗎」時只能眨眨眼回答「還可以啦」。</p>' +
+      '<p style="font-size:15px;color:var(--text1);line-height:1.7;margin-bottom:1rem;">尼采認為，要從這種狀態中走出來，精神必須經歷三個階段：</p>' +
       '<ul class="stage-list">' +
-        '<li><strong>🐪 駱駝</strong>——主動承擔責任與社會期待，以忍耐和服從為美德。</li>' +
-        '<li><strong>🦁 獅子</strong>——開始質疑那些「你應該」，嘗試從別人給的框架中解放出來。</li>' +
-        '<li><strong>🧒 孩子</strong>——不再只是反抗，而是從零開始創造自己的意義，因為想做而做。</li>' +
+        '<li><strong>🐪 駱駝</strong>——主動承擔社會和家人的期待，以忍耐為美德，努力達到「應該」的樣子。</li>' +
+        '<li><strong>🦁 獅子</strong>——開始質疑那些「你應該」，嘗試區分哪些是真正屬於自己的、哪些只是別人放上來的重量。</li>' +
+        '<li><strong>🧒 孩子</strong>——不再只是反抗，而是從零開始創造自己的意義，因為想做而做，而不是因為「應該」。</li>' +
       '</ul>' +
-      '<p class="intro-note">這不是好壞之分，而是一條必須依序走過的路。這個測驗幫助你找到自己現在在哪個位置。共 16 題，約 5 分鐘。</p>' +
+      '<div class="intro-note">這不是好壞之分，而是一條必須依序走過的路。這個測驗幫你找到自己現在站在哪裡，以及下一步可以怎麼走。共 16 題，約 5 分鐘。</div>' +
     '</div>' +
     '<button class="start-btn" onclick="render()">開始測驗 →</button>';
 }
@@ -431,13 +310,11 @@ function render() {
   var pct = Math.round((cur / Qs.length) * 100);
   var isLast = cur === Qs.length - 1;
   var chosen = ans[cur];
-
   var hintHtml = q.hint ? '<div class="q-hint">' + q.hint + '</div>' : '';
   var optsHtml = q.os.map(function(o, i) {
     return '<button class="opt' + (chosen === i ? ' chosen' : '') + '" onclick="pick(' + i + ')">' + o.l + '</button>';
   }).join('');
   var backBtn = cur > 0 ? '<button class="nav-btn" onclick="goBack()">← 上一題</button>' : '<span></span>';
-
   document.getElementById('root').innerHTML =
     '<div class="progress-wrap">' +
       '<div class="progress-meta"><span>問題 ' + (cur+1) + ' / ' + Qs.length + '</span><span>' + pct + '%</span></div>' +
@@ -460,8 +337,7 @@ function render() {
 function goNext() {
   if (ans[cur] === null) return;
   if (cur === Qs.length - 1) { showResult(); return; }
-  cur++;
-  render();
+  cur++; render();
 }
 
 function goBack() {
@@ -498,6 +374,7 @@ function showResult() {
   var max = Qs.length * 3;
   var cp=Math.round(s[0]/max*100), lp=Math.round(s[1]/max*100), kp=Math.round(s[2]/max*100);
   var r = Rs[getRidx(s)];
+  var adviceHtml = r.advice.map(function(a){ return '<li>' + a + '</li>'; }).join('');
   document.getElementById('root').innerHTML =
     '<div class="box result">' +
       '<div class="r-icon">' + r.e + '</div>' +
@@ -505,19 +382,32 @@ function showResult() {
       '<div class="r-name">' + r.n + '</div>' +
       '<div class="r-sub">你目前精神演化的階段</div>' +
       '<div class="r-desc">' + r.d + '</div>' +
-      '<div class="score-section">' +
+    '</div>' +
+    '<div class="advice-box">' +
+      '<div class="advice-title">給你的建議</div>' +
+      '<ul class="advice-list">' + adviceHtml + '</ul>' +
+    '</div>' +
+    '<div class="box">' +
+      '<div style="font-size:13px;font-weight:600;color:var(--text3);letter-spacing:0.05em;margin-bottom:0.75rem;">你的分布</div>' +
+      '<div class="bars">' +
         '<div class="bar-row"><span class="bar-lbl">駱駝</span><div class="bar-track"><div class="bar-fill fill-c" style="width:' + cp + '%"></div></div><span class="bar-pct">' + cp + '%</span></div>' +
         '<div class="bar-row"><span class="bar-lbl">獅子</span><div class="bar-track"><div class="bar-fill fill-l" style="width:' + lp + '%"></div></div><span class="bar-pct">' + lp + '%</span></div>' +
         '<div class="bar-row"><span class="bar-lbl">孩子</span><div class="bar-track"><div class="bar-fill fill-k" style="width:' + kp + '%"></div></div><span class="bar-pct">' + kp + '%</span></div>' +
       '</div>' +
+    '</div>' +
+    '<div class="stages-box">' +
+      '<div class="stages-title">三個階段的差異</div>' +
+      '<div class="stage-item"><span class="stage-emoji">🐪</span><div class="stage-text"><strong>駱駝——承載</strong>把別人交給你的重量背起來，以忍耐和服從為美德。問題不是不努力，而是努力的方向是別人決定的。</div></div>' +
+      '<div class="stage-item"><span class="stage-emoji">🦁</span><div class="stage-text"><strong>獅子——否定</strong>開始對那些「你應該」說不。這是必要的清空，但獅子本身不創造——它只清出空間。</div></div>' +
+      '<div class="stage-item"><span class="stage-emoji">🧒</span><div class="stage-text"><strong>孩子——創造</strong>在清空的空間裡，從零開始建造屬於自己的意義。不是因為應該，而是因為想做。這是尼采說的「神聖的肯定」。</div></div>' +
+    '</div>' +
+    '<div style="text-align:center;">' +
       '<button class="restart-btn" onclick="restart()">重新測驗</button>' +
     '</div>';
 }
 
 function restart() {
-  cur = 0;
-  ans = new Array(Qs.length).fill(null);
-  showIntro();
+  cur = 0; ans = new Array(Qs.length).fill(null); showIntro();
 }
 
 showIntro();
